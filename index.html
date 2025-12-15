@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>С новым 2026 годом!</title>
+  <meta name="description" content="Тёплые поздравления в Новом 2026 году" />
+
+  <style>
+    :root{
+      --bg1:#061f18;
+      --bg2:#072a21;
+      --text:#f3fbf7;
+      --muted: rgba(243,251,247,.78);
+
+      --warm:#ffd7a0;
+      --warm2:#ffcc7a;
+
+      --glass: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+
+      --radius: 22px;
+      --max: 980px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 700px at 68% 16%, rgba(255,204,122,.16), rgba(255,204,122,0)),
+        radial-gradient(1200px 900px at 50% 46%, rgba(0,0,0,.18), rgba(0,0,0,.70)),
+        linear-gradient(180deg, var(--bg2), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    #snow{
+      position:fixed; inset:0;
+      width:100%; height:100%;
+      z-index:0;
+      pointer-events:none;
+      opacity:.88;
+    }
+
+    .scene{
+      position:fixed; inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.96;
+      transform: translateY(0);
+      transition: transform 200ms ease;
+    }
+    .vignette{
+      position:fixed; inset:0;
+      z-index:0;
+      pointer-events:none;
+      background: radial-gradient(1200px 900px at 50% 40%, rgba(0,0,0,0), rgba(0,0,0,.66));
+      mix-blend-mode:multiply;
+    }
+
+    main{position:relative; z-index:1}
+    .wrap{width:min(var(--max), calc(100% - 40px)); margin:0 auto;}
+
+    header.hero{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding: 70px 0 55px;
+    }
+
+    .glass{
+      width:100%;
+      border-radius: calc(var(--radius) + 10px);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.03));
+      box-shadow: 0 30px 90px rgba(0,0,0,.38);
+      backdrop-filter: blur(8px);
+      padding: 26px 18px 18px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .titleRow{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items:center;
+      justify-items:center;
+      text-align:center;
+    }
+
+    .h1{
+      margin:0;
+      font-weight: 760;
+      letter-spacing:.2px;
+      font-size: clamp(28px, 3.6vw, 54px);
+      line-height:1.05;
+      text-shadow: 0 10px 32px rgba(0,0,0,.35);
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: clamp(14px, 1.55vw, 18px);
+      line-height:1.45;
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 900ms ease, transform 900ms ease;
+    }
+    .sub.on{opacity:1; transform: translateY(0);}
+
+    .heroArt{
+      width:min(920px, 100%);
+      display:grid;
+      gap:16px;
+      justify-items:center;
+      margin-top: 10px;
+    }
+
+    /* Мешок */
+    .bagWrap{
+      width:min(440px, 92vw);
+      height: 230px;
+      position:relative;
+      display:grid;
+      place-items:center;
+      margin-top: 6px;
+      filter: drop-shadow(0 18px 46px rgba(0,0,0,.46));
+    }
+    .bagGlow{
+      position:absolute;
+      inset:-30% -35%;
+      background:
+        radial-gradient(closest-side, rgba(255,204,122,.42), rgba(255,204,122,.14), rgba(255,204,122,0)),
+        radial-gradient(closest-side, rgba(255,255,255,.08), rgba(255,255,255,0));
+      opacity:0;
+      filter: blur(1.5px);
+      transition: opacity 1100ms ease;
+      pointer-events:none;
+    }
+    .bagWrap.on .bagGlow{opacity:1}
+    .bagSvg{width:100%; height:100%;}
+    .knot{transform-origin: 50% 50%;}
+    .bagWrap.on .knot{ animation: untie 1300ms cubic-bezier(.2,.9,.2,1) forwards; }
+    @keyframes untie{
+      0%{transform: translateY(0) rotate(0) scale(1); opacity:1}
+      55%{transform: translateY(-10px) rotate(-10deg) scale(.98); opacity:1}
+      100%{transform: translateY(-24px) rotate(-26deg) scale(.92); opacity:0}
+    }
+
+    .hint{
+      margin-top: 10px;
+      color: rgba(243,251,247,.55);
+      font-size: 12px;
+      letter-spacing:.2px;
+    }
+
+    /* Секции */
+    .sections{padding: 18px 0 120px;}
+    section.step{
+      min-height: 95svh;
+      display:grid;
+      align-items:center;
+      padding: 18px 0;
+    }
+
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 26px 76px rgba(0,0,0,.38);
+      backdrop-filter: blur(9px);
+      padding: 26px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-40px -40px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(closest-side, rgba(255,204,122,.16), rgba(255,204,122,0));
+      opacity:.95;
+      filter: blur(2px);
+      pointer-events:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      justify-items:center;
+      align-items:center;
+    }
+    @media (min-width: 880px){
+      .grid{
+        grid-template-columns: 440px 1fr;
+        justify-items:start;
+      }
+      .wish{ text-align:left; }
+    }
+
+    .wish{
+      margin:0;
+      max-width: 62ch;
+      text-align:center;
+      font-size: clamp(16px, 1.75vw, 21px);
+      line-height:1.45;
+      color: rgba(243,251,247,.92);
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 750ms ease, transform 750ms ease;
+    }
+    .reveal .wish{opacity:1; transform: translateY(0);}
+
+    /* Подарок: яркий и “реалистичнее” */
+    .giftStage{
+      width:min(460px, 92vw);
+      height:300px;
+      position:relative;
+      display:grid;
+      place-items:center;
+      overflow:visible;
+    }
+
+    .gift{
+      width:min(360px, 80vw);
+      height:auto;
+      opacity:0;
+      transform: translate3d(0,-92px,0) rotate(-8deg) scale(.98);
+      filter: drop-shadow(0 28px 56px rgba(0,0,0,.52));
+      transition: opacity 850ms ease, transform 850ms cubic-bezier(.2,.9,.2,1);
+      will-change: transform;
+    }
+    .reveal .gift{
+      opacity:1;
+      transform: translate3d(0,0,0) rotate(0) scale(1);
+    }
+
+    .lid{ transform-origin: 50% 86%; transition: transform 900ms cubic-bezier(.2,.9,.2,1); }
+    .reveal .lid{ transform: rotateX(58deg) translateY(-10px); }
+
+    /* Финал */
+    section.final{min-height: 105svh}
+    .finalCenter{display:grid; justify-items:center; text-align:center; gap: 14px;}
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(243,251,247,.95);
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 13px;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.095);
+      border-color: rgba(255,204,122,.28);
+    }
+    .small{font-size:12px; color: rgba(243,251,247,.62); margin:0; max-width: 60ch;}
+  </style>
+</head>
+
+<body>
+  <canvas id="snow"></canvas>
+
+  <!-- “Реалистичнее” ёлка: силуэт кроны + хвоя (turbulence) + блики + игрушки/огоньки -->
+  <div class="scene" aria-hidden="true" id="scene">
+    <svg viewBox="0 0 1200 800" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Текстура хвои -->
+        <filter id="needleTexture" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="noise"/>
+          <feColorMatrix in="noise" type="matrix"
+            values="0 0 0 0 0.08
+                    0 0 0 0 0.28
+                    0 0 0 0 0.18
+                    0 0 0 0.55 0" result="tint"/>
+          <feComposite in="tint" in2="SourceGraphic" operator="multiply"/>
+        </filter>
+
+        <!-- Мягкий объём -->
+        <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <linearGradient id="treeMain" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(40,150,110,.62)"/>
+          <stop offset="55%" stop-color="rgba(16,92,66,.70)"/>
+          <stop offset="100%" stop-color="rgba(8,52,39,.78)"/>
+        </linearGradient>
+
+        <linearGradient id="treeShade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(0,0,0,.05)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,.35)"/>
+        </linearGradient>
+
+        <filter id="lampGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="8" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Атмосфера -->
+      <rect width="1200" height="800" fill="rgba(255,204,122,.028)"/>
+      <circle cx="920" cy="170" r="320" fill="rgba(255,204,122,.06)"/>
+      <circle cx="860" cy="220" r="420" fill="rgba(255,204,122,.022)"/>
+
+      <!-- Ёлка справа: не треугольники — органический силуэт -->
+      <g transform="translate(690,20)" opacity=".98" filter="url(#softShadow)">
+        <!-- основной силуэт -->
+        <path id="treeShape"
+          d="M220,20
+             C190,70 160,110 140,145
+             C120,180 95,220 70,255
+             C105,260 135,262 165,263
+             C130,310 105,345 70,395
+             C110,400 150,402 190,403
+             C155,455 132,500 100,548
+             C160,552 220,554 290,552
+             C258,502 235,458 200,403
+             C245,402 285,400 332,395
+             C300,345 275,310 240,263
+             C270,262 300,260 332,255
+             C300,220 275,180 255,145
+             C240,110 230,70 220,20 Z"
+          fill="url(#treeMain)" />
+
+        <!-- текстура хвои -->
+        <use href="#treeShape" filter="url(#needleTexture)" opacity=".9"/>
+
+        <!-- боковое затемнение/объём -->
+        <path
+          d="M220,20
+             C205,80 190,135 175,170
+             C160,205 145,230 130,255
+             C150,258 170,260 190,262
+             C176,305 156,345 130,395
+             C150,398 172,401 200,403
+             C195,452 184,500 170,548
+             C205,552 240,554 290,552
+             C258,502 235,458 200,403
+             C212,401 225,398 240,395
+             C220,345 205,305 190,262
+             C170,260 150,258 130,255
+             C155,230 175,205 190,170
+             C200,135 210,80 220,20 Z"
+          fill="url(#treeShade)" opacity=".42"/>
+
+        <!-- гирлянды -->
+        <path d="M92,230 C160,186 232,196 315,245"
+              stroke="rgba(255,217,163,.24)" stroke-width="2" fill="none"/>
+        <path d="M76,380 C165,330 250,345 340,392"
+              stroke="rgba(255,217,163,.22)" stroke-width="2" fill="none"/>
+        <path d="M110,530 C200,488 270,502 325,535"
+              stroke="rgba(255,217,163,.20)" stroke-width="2" fill="none"/>
+
+        <!-- огоньки -->
+        <g filter="url(#lampGlow)" opacity=".95">
+          <circle cx="120" cy="220" r="4.2" fill="rgba(255,204,122,.98)"/>
+          <circle cx="170" cy="202" r="4.2" fill="rgba(255,204,122,.98)"/>
+          <circle cx="225" cy="202" r="4.2" fill="rgba(255,204,122,.98)"/>
+          <circle cx="275" cy="214" r="4.2" fill="rgba(255,204,122,.98)"/>
+          <circle cx="315" cy="240" r="4.2" fill="rgba(255,204,122,.98)"/>
+
+          <circle cx="120" cy="370" r="4.2" fill="rgba(255,204,122,.94)"/>
+          <circle cx="175" cy="350" r="4.2" fill="rgba(255,204,122,.94)"/>
+          <circle cx="235" cy="350" r="4.2" fill="rgba(255,204,122,.94)"/>
+          <circle cx="295" cy="368" r="4.2" fill="rgba(255,204,122,.94)"/>
+          <circle cx="335" cy="392" r="4.2" fill="rgba(255,204,122,.94)"/>
+
+          <circle cx="155" cy="520" r="4.2" fill="rgba(255,204,122,.92)"/>
+          <circle cx="210" cy="502" r="4.2" fill="rgba(255,204,122,.92)"/>
+          <circle cx="265" cy="505" r="4.2" fill="rgba(255,204,122,.92)"/>
+          <circle cx="305" cy="522" r="4.2" fill="rgba(255,204,122,.92)"/>
+        </g>
+
+        <!-- игрушки (с бликом) -->
+        <g opacity=".9">
+          <circle cx="150" cy="270" r="8" fill="rgba(180,40,60,.38)"/>
+          <circle cx="150" cy="267" r="3" fill="rgba(255,255,255,.25)"/>
+          <circle cx="260" cy="285" r="8" fill="rgba(255,217,163,.45)"/>
+          <circle cx="260" cy="282" r="3" fill="rgba(255,255,255,.25)"/>
+          <circle cx="200" cy="425" r="8" fill="rgba(180,40,60,.34)"/>
+          <circle cx="200" cy="422" r="3" fill="rgba(255,255,255,.22)"/>
+          <circle cx="280" cy="430" r="8" fill="rgba(255,217,163,.40)"/>
+          <circle cx="280" cy="427" r="3" fill="rgba(255,255,255,.22)"/>
+          <circle cx="225" cy="545" r="8" fill="rgba(255,217,163,.36)"/>
+          <circle cx="225" cy="542" r="3" fill="rgba(255,255,255,.20)"/>
+        </g>
+
+        <!-- ствол -->
+        <rect x="205" y="552" width="34" height="76" rx="10" fill="rgba(70,45,30,.50)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <div class="glass">
+          <div class="titleRow">
+            <div>
+              <h1 class="h1">С новым 2026 годом!</h1>
+              <p class="sub" id="heroText">
+                Пусть этот год принесёт тёплые встречи, спокойную уверенность и много “маленьких чудес”.
+                Прокрутите вниз — подарки начнут плавно вылетать из мешка 🎁✨
+              </p>
+              <div class="hint">Листайте вниз — и ловите добро по одному подарку.</div>
+            </div>
+
+            <div class="heroArt">
+              <div class="bagWrap" id="bagWrap" aria-label="Мешок с подарками">
+                <div class="bagGlow"></div>
+
+                <!-- мешок: текстура ткани (через turbulence) -->
+                <svg class="bagSvg" viewBox="0 0 520 260" role="img" aria-hidden="true">
+                  <defs>
+                    <filter id="fabricNoise" x="-20%" y="-20%" width="140%" height="140%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n"/>
+                      <feColorMatrix in="n" type="matrix"
+                        values="0 0 0 0 0.20
+                                0 0 0 0 0.20
+                                0 0 0 0 0.20
+                                0 0 0 0.28 0" result="grain"/>
+                      <feComposite in="grain" in2="SourceGraphic" operator="multiply"/>
+                    </filter>
+
+                    <linearGradient id="bagFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="rgba(255,255,255,.10)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,.045)"/>
+                    </linearGradient>
+                  </defs>
+
+                  <path id="bagShape"
+                    d="M140,45
+                       C125,65 120,90 122,110
+                       C128,170 150,230 260,238
+                       C370,230 392,170 398,110
+                       C400,90 395,65 380,45
+                       C340,66 300,72 260,72
+                       C220,72 180,66 140,45 Z"
+                    fill="url(#bagFill)" stroke="rgba(255,255,255,.16)" stroke-width="1.25"/>
+
+                  <use href="#bagShape" filter="url(#fabricNoise)" opacity=".85"/>
+
+                  <path d="M170,88 C195,104 215,112 260,112 C305,112 325,104 350,88"
+                        stroke="rgba(255,217,163,.25)" stroke-width="1.6" fill="none"/>
+
+                  <path d="M160,140 C190,170 215,185 260,188 C305,185 330,170 360,140"
+                        stroke="rgba(255,217,163,.12)" stroke-width="1.25" fill="none"/>
+
+                  <path d="M165,62 C210,86 310,86 355,62"
+                        stroke="rgba(255,217,163,.25)" stroke-width="3.2" fill="none" />
+
+                  <g class="knot" id="knot">
+                    <path d="M250,48 C240,40 230,38 220,44
+                             C212,48 212,58 220,62
+                             C235,70 250,60 250,48 Z"
+                          fill="rgba(180,40,60,.40)" stroke="rgba(255,217,163,.18)" stroke-width="1"/>
+                    <path d="M270,48 C280,40 290,38 300,44
+                             C308,48 308,58 300,62
+                             C285,70 270,60 270,48 Z"
+                          fill="rgba(180,40,60,.40)" stroke="rgba(255,217,163,.18)" stroke-width="1"/>
+                    <path d="M260,52 C258,64 258,78 260,92"
+                          stroke="rgba(255,217,163,.26)" stroke-width="2.2" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="sections wrap">
+
+      <!-- Подарки: яркие, объёмные, с “бумагой” (noise) и бликами -->
+      <!-- Подарок 1 -->
+      <section class="step reveal-target">
+        <div class="card">
+          <div class="grid">
+            <div class="giftStage" aria-hidden="true">
+              <svg class="gift" viewBox="0 0 520 360">
+                <defs>
+                  <filter id="paperA" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="21" result="n"/>
+                    <feColorMatrix in="n" type="matrix"
+                      values="0 0 0 0 0.25
+                              0 0 0 0 0.25
+                              0 0 0 0 0.25
+                              0 0 0 0.28 0" result="g"/>
+                    <feComposite in="g" in2="SourceGraphic" operator="multiply"/>
+                  </filter>
+
+                  <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff3a55"/>
+                    <stop offset="55%" stop-color="#d91f3a"/>
+                    <stop offset="100%" stop-color="#a10f25"/>
+                  </linearGradient>
+                  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.30)"/>
+                    <stop offset="35%" stop-color="rgba(255,255,255,.08)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe2b8"/>
+                    <stop offset="50%" stop-color="#ffcc7a"/>
+                    <stop offset="100%" stop-color="#d79a46"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="lid">
+                  <rect x="125" y="92" width="270" height="80" rx="22" fill="url(#boxRed)"/>
+                  <rect x="125" y="92" width="270" height="80" rx="22" fill="url(#shine)" opacity=".55"/>
+                </g>
+
+                <rect x="125" y="150" width="270" height="170" rx="26" fill="url(#boxRed)"/>
+                <rect x="125" y="150" width="270" height="170" rx="26" fill="url(#shine)" opacity=".45"/>
+                <rect x="248" y="150" width="24" height="170" rx="10" fill="url(#ribbonGold)"/>
+                <rect x="125" y="220" width="270" height="18" rx="9" fill="url(#ribbonGold)" opacity=".95"/>
+
+                <!-- бантик -->
+                <path d="M260,86 C230,46 175,56 194,86 C208,110 242,108 260,86Z"
+                      fill="url(#ribbonGold)"/>
+                <path d="M260,86 C290,46 345,56 326,86 C312,110 278,108 260,86Z"
+                      fill="url(#ribbonGold)"/>
+
+                <!-- текстура бумаги -->
+                <g filter="url(#paperA)" opacity=".45">
+                  <rect x="125" y="150" width="270" height="170" rx="26" fill="rgba(255,255,255,.10)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="wish">
+              🎁 <b>Подарок №1 — тёплое спокойствие.</b><br/>
+              Пусть в 2026 у вас будет больше тишины внутри, ясности в голове и мягкой уверенности в себе.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Подарок 2 -->
+      <section class="step reveal-target">
+        <div class="card">
+          <div class="grid">
+            <div class="giftStage" aria-hidden="true">
+              <svg class="gift" viewBox="0 0 520 360">
+                <defs>
+                  <filter id="paperB" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="33" result="n"/>
+                    <feColorMatrix in="n" type="matrix"
+                      values="0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0.26 0" result="g"/>
+                    <feComposite in="g" in2="SourceGraphic" operator="multiply"/>
+                  </filter>
+
+                  <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#37c6ff"/>
+                    <stop offset="60%" stop-color="#0f8fd6"/>
+                    <stop offset="100%" stop-color="#0a5b92"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonRed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff6a7c"/>
+                    <stop offset="55%" stop-color="#ff3a55"/>
+                    <stop offset="100%" stop-color="#b9132c"/>
+                  </linearGradient>
+                  <linearGradient id="shine2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.28)"/>
+                    <stop offset="40%" stop-color="rgba(255,255,255,.06)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="lid">
+                  <rect x="132" y="92" width="256" height="80" rx="22" fill="url(#boxBlue)"/>
+                  <rect x="132" y="92" width="256" height="80" rx="22" fill="url(#shine2)" opacity=".6"/>
+                </g>
+
+                <rect x="132" y="150" width="256" height="170" rx="26" fill="url(#boxBlue)"/>
+                <rect x="132" y="150" width="256" height="170" rx="26" fill="url(#shine2)" opacity=".5"/>
+                <rect x="242" y="150" width="36" height="170" rx="14" fill="url(#ribbonRed)"/>
+                <rect x="132" y="220" width="256" height="18" rx="9" fill="url(#ribbonRed)" opacity=".95"/>
+
+                <path d="M260,86 C235,50 190,58 202,86 C212,108 242,105 260,86Z" fill="url(#ribbonRed)"/>
+                <path d="M260,86 C285,50 330,58 318,86 C308,108 278,105 260,86Z" fill="url(#ribbonRed)"/>
+
+                <g filter="url(#paperB)" opacity=".45">
+                  <rect x="132" y="150" width="256" height="170" rx="26" fill="rgba(255,255,255,.10)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="wish">
+              🎁 <b>Подарок №2 — люди рядом.</b><br/>
+              Пусть в 2026 будут те, с кем легко быть настоящей — и кому приятно дарить тепло.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Подарок 3 -->
+      <section class="step reveal-target">
+        <div class="card">
+          <div class="grid">
+            <div class="giftStage" aria-hidden="true">
+              <svg class="gift" viewBox="0 0 520 360">
+                <defs>
+                  <filter id="paperC" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="44" result="n"/>
+                    <feColorMatrix in="n" type="matrix"
+                      values="0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0.25 0" result="g"/>
+                    <feComposite in="g" in2="SourceGraphic" operator="multiply"/>
+                  </filter>
+
+                  <linearGradient id="boxEmerald" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2ff0bf"/>
+                    <stop offset="60%" stop-color="#11b58d"/>
+                    <stop offset="100%" stop-color="#0a6a53"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonGold2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe7c7"/>
+                    <stop offset="50%" stop-color="#ffcc7a"/>
+                    <stop offset="100%" stop-color="#c8862f"/>
+                  </linearGradient>
+                  <linearGradient id="shine3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.26)"/>
+                    <stop offset="42%" stop-color="rgba(255,255,255,.06)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="lid">
+                  <rect x="120" y="92" width="280" height="80" rx="22" fill="url(#boxEmerald)"/>
+                  <rect x="120" y="92" width="280" height="80" rx="22" fill="url(#shine3)" opacity=".6"/>
+                </g>
+
+                <rect x="120" y="150" width="280" height="170" rx="26" fill="url(#boxEmerald)"/>
+                <rect x="120" y="150" width="280" height="170" rx="26" fill="url(#shine3)" opacity=".5"/>
+                <rect x="252" y="150" width="16" height="170" rx="10" fill="url(#ribbonGold2)"/>
+                <rect x="120" y="220" width="280" height="18" rx="9" fill="url(#ribbonGold2)" opacity=".95"/>
+
+                <path d="M260,86 C235,52 204,54 206,80 C208,104 242,103 260,86Z" fill="url(#ribbonGold2)"/>
+                <path d="M260,86 C285,52 316,54 314,80 C312,104 278,103 260,86Z" fill="url(#ribbonGold2)"/>
+
+                <g filter="url(#paperC)" opacity=".45">
+                  <rect x="120" y="150" width="280" height="170" rx="26" fill="rgba(255,255,255,.10)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="wish">
+              🎁 <b>Подарок №3 — смелость.</b><br/>
+              Пусть 2026 подарит вам внутреннее “можно”: начинать, пробовать, менять и не предавать себя.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Подарок 4 -->
+      <section class="step reveal-target">
+        <div class="card">
+          <div class="grid">
+            <div class="giftStage" aria-hidden="true">
+              <svg class="gift" viewBox="0 0 520 360">
+                <defs>
+                  <filter id="paperD" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="2" seed="55" result="n"/>
+                    <feColorMatrix in="n" type="matrix"
+                      values="0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0.25 0" result="g"/>
+                    <feComposite in="g" in2="SourceGraphic" operator="multiply"/>
+                  </filter>
+
+                  <linearGradient id="boxPurple" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#b56cff"/>
+                    <stop offset="58%" stop-color="#7a35d8"/>
+                    <stop offset="100%" stop-color="#45108a"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonMint" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d7fff2"/>
+                    <stop offset="55%" stop-color="#6df2c8"/>
+                    <stop offset="100%" stop-color="#1aa87b"/>
+                  </linearGradient>
+                  <linearGradient id="shine4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.26)"/>
+                    <stop offset="42%" stop-color="rgba(255,255,255,.06)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="lid">
+                  <rect x="132" y="92" width="256" height="80" rx="22" fill="url(#boxPurple)"/>
+                  <rect x="132" y="92" width="256" height="80" rx="22" fill="url(#shine4)" opacity=".6"/>
+                </g>
+
+                <rect x="132" y="150" width="256" height="170" rx="26" fill="url(#boxPurple)"/>
+                <rect x="132" y="150" width="256" height="170" rx="26" fill="url(#shine4)" opacity=".5"/>
+                <rect x="248" y="150" width="24" height="170" rx="10" fill="url(#ribbonMint)"/>
+                <rect x="132" y="220" width="256" height="18" rx="9" fill="url(#ribbonMint)" opacity=".95"/>
+
+                <path d="M260,86 C230,46 178,56 196,86 C210,110 242,108 260,86Z" fill="url(#ribbonMint)"/>
+                <path d="M260,86 C290,46 342,56 324,86 C310,110 278,108 260,86Z" fill="url(#ribbonMint)"/>
+
+                <g filter="url(#paperD)" opacity=".45">
+                  <rect x="132" y="150" width="256" height="170" rx="26" fill="rgba(255,255,255,.10)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="wish">
+              🎁 <b>Подарок №4 — забота о себе.</b><br/>
+              Пусть здоровье будет крепче, сон — глубже, а привычка беречь себя — спокойной и естественной.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Подарок 5 -->
+      <section class="step reveal-target">
+        <div class="card">
+          <div class="grid">
+            <div class="giftStage" aria-hidden="true">
+              <svg class="gift" viewBox="0 0 520 360">
+                <defs>
+                  <filter id="paperE" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="66" result="n"/>
+                    <feColorMatrix in="n" type="matrix"
+                      values="0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0 0.22
+                              0 0 0 0.25 0" result="g"/>
+                    <feComposite in="g" in2="SourceGraphic" operator="multiply"/>
+                  </filter>
+
+                  <linearGradient id="boxGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffd789"/>
+                    <stop offset="55%" stop-color="#ffb946"/>
+                    <stop offset="100%" stop-color="#b36b16"/>
+                  </linearGradient>
+                  <linearGradient id="ribbonNavy" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#57b7ff"/>
+                    <stop offset="55%" stop-color="#1b6fd8"/>
+                    <stop offset="100%" stop-color="#0b2f7c"/>
+                  </linearGradient>
+                  <linearGradient id="shine5" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.32)"/>
+                    <stop offset="40%" stop-color="rgba(255,255,255,.08)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="lid">
+                  <rect x="120" y="92" width="280" height="80" rx="22" fill="url(#boxGold)"/>
+                  <rect x="120" y="92" width="280" height="80" rx="22" fill="url(#shine5)" opacity=".7"/>
+                </g>
+
+                <rect x="120" y="150" width="280" height="170" rx="26" fill="url(#boxGold)"/>
+                <rect x="120" y="150" width="280" height="170" rx="26" fill="url(#shine5)" opacity=".55"/>
+                <rect x="236" y="150" width="48" height="170" rx="14" fill="url(#ribbonNavy)"/>
+                <rect x="120" y="220" width="280" height="18" rx="9" fill="url(#ribbonNavy)" opacity=".95"/>
+
+                <path d="M260,86 C232,48 190,58 204,86 C214,106 240,104 260,86Z" fill="url(#ribbonNavy)"/>
+                <path d="M260,86 C288,48 330,58 316,86 C306,106 280,104 260,86Z" fill="url(#ribbonNavy)"/>
+
+                <g filter="url(#paperE)" opacity=".35">
+                  <rect x="120" y="150" width="280" height="170" rx="26" fill="rgba(255,255,255,.10)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="wish">
+              🎁 <b>Подарок №5 — маленькие чудеса.</b><br/>
+              Пусть 2026 чаще говорит вам “да”: добрым словом, лёгкой удачей и тёплым знаком вовремя.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Финал -->
+      <section class="step final reveal-target">
+        <div class="card">
+          <div class="finalCenter">
+            <h2 style="margin:0; font-size: clamp(20px, 2.4vw, 32px); letter-spacing:.2px;">
+              Пусть это новогоднее тепло дойдёт до тех, кого вы любите ✨
+            </h2>
+            <p class="small" id="shareHint">Нажмите кнопку — и отправьте поздравление друзьям и близким.</p>
+            <button class="btn" id="shareBtn" type="button">Поделиться новогодним чудом</button>
+            <p class="small" id="shareStatus"></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Загрузка: мешок светится + развязывается + текст появляется
+    const bagWrap = document.getElementById('bagWrap');
+    const heroText = document.getElementById('heroText');
+    window.addEventListener('load', () => {
+      bagWrap.classList.add('on');
+      setTimeout(() => heroText.classList.add('on'), 380);
+    });
+
+    // Скролл-раскрытие секций
+    const targets = document.querySelectorAll('.reveal-target');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('reveal'); });
+    }, { threshold: 0.42 });
+    targets.forEach(t => io.observe(t));
+
+    // Шеринг
+    const shareBtn = document.getElementById('shareBtn');
+    const shareStatus = document.getElementById('shareStatus');
+    async function sharePage(){
+      const url = window.location.href;
+      const title = "С новым 2026 годом!";
+      const text  = "Тёплое новогоднее поздравление 🎁✨";
+      try{
+        if(navigator.share){
+          await navigator.share({title, text, url});
+          shareStatus.textContent = "Готово. Пусть это чудо дойдёт по адресу 🙂";
+        }else{
+          await navigator.clipboard.writeText(url);
+          shareStatus.textContent = "Ссылка скопирована — отправьте её в сообщения или сторис.";
+        }
+      }catch(e){ shareStatus.textContent = ""; }
+    }
+    shareBtn.addEventListener('click', sharePage);
+
+    // Снег: чуть “реалистичнее” — разный размер/прозрачность + лёгкий blur кружков
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const flakes = [];
+    const COUNT = Math.min(170, Math.floor(window.innerWidth / 7));
+    const rand = (a,b)=> a + Math.random()*(b-a);
+
+    for(let i=0;i<COUNT;i++){
+      flakes.push({
+        x: rand(0, innerWidth),
+        y: rand(-innerHeight, innerHeight),
+        r: rand(0.7, 3.6),
+        vy: rand(0.55, 2.4),
+        vx: rand(-0.35, 0.35),
+        wob: rand(0, Math.PI*2),
+        wobSpd: rand(0.008, 0.022),
+        a: rand(0.25, 0.92),
+        blur: rand(0, 1.2) // часть снежинок “пушистее”
+      });
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+
+      for(const f of flakes){
+        f.wob += f.wobSpd;
+        f.x += f.vx + Math.sin(f.wob) * 0.45;
+        f.y += f.vy;
+
+        if(f.y > innerHeight + 12){
+          f.y = rand(-70, -12);
+          f.x = rand(0, innerWidth);
+        }
+        if(f.x < -25) f.x = innerWidth + 25;
+        if(f.x > innerWidth + 25) f.x = -25;
+
+        ctx.save();
+        if(f.blur > 0.2) ctx.filter = `blur(${f.blur}px)`;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Мягкий параллакс ёлки
+    const scene = document.getElementById('scene');
+    addEventListener('scroll', () => {
+      const y = scrollY || 0;
+      scene.style.transform = `translateY(${Math.min(y*0.06, 60)}px)`;
+    }, {passive:true});
+  </script>
+</body>
+</html>
